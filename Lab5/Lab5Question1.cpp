@@ -1,42 +1,35 @@
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
 using namespace std;
 
 int main() {
-    int number1, number2, userAnswer, actualAnswer;
-    char choice;
+    char letter;
+    int row, column;
 
-    srand(time(0)); 
+    while (true) {
+        cout << "Enter your favourite letter: ";
+        cin >> letter;
 
-    do {
-       
-        number1 = rand() % 10 + 1;
-        number2 = rand() % 10 + 1;
-        actualAnswer = number1 * number2;
+        cout << "Enter the row number (0 to exit): ";
+        cin >> row;
 
-        int count = 0;
+        if (row == 0) {
+            cout << "Program terminated" << endl;
+            break;
+        }
 
         do {
-            cout << "What is the answer of ";
-            cout << number1 << " X " << number2 << "? : ";
-            cin >> userAnswer;
+            cout << "Enter the column number (column >= row): ";
+            cin >> column;
+        } while (column < row);
 
-            if (userAnswer == actualAnswer)
-                cout << "Congratulation";
-            else {
-                cout << "That's not the answer.\n";
-                count++;
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < column - i; j++) {
+                cout << letter;
             }
-        } while (userAnswer != actualAnswer && count < 2);
-
-        if (count == 2)
-            cout << "The correct answer is " << actualAnswer;
-
-        cout << "\nDo you want to continue? (Y|N) : ";
-        cin >> choice;
+            cout << endl;
+        }
         cout << endl;
-    } while (choice == 'Y' || choice == 'y');
+    }
 
     return 0;
 }
